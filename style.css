@@ -1,0 +1,363 @@
+:root {
+    --primary-red: #e60000;
+    --instapay-color: #2e3192;
+    --glass-bg: rgba(0, 0, 0, 0.3); /* Darker glass for better text contrast */
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #ffffff;
+    --glow-color: rgba(255, 255, 255, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* Hide default cursor */
+}
+
+.cursor {
+    width: 40px;
+    height: 40px;
+    background: url('mouse.png') no-repeat center;
+    background-size: contain;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%); /* Center the image on the pointer */
+}
+
+.cursor-follower {
+    display: none; /* Hide the follower since we're using a specific image */
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -2;
+    object-fit: cover;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    z-index: 1;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: transform 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: scale(1.02);
+}
+
+.profile-section {
+    margin-bottom: 30px;
+}
+
+.image-wrapper {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, var(--primary-red), #ff4d4d);
+    box-shadow: 0 0 20px rgba(230, 0, 0, 0.5);
+    animation: pulse 2s infinite;
+}
+
+#profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.name {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.highlight {
+    color: #ffffff;
+    position: relative;
+    display: inline-block;
+    text-shadow: 
+        2px 2px 10px rgba(0, 0, 0, 0.8),
+        0 0 10px #ff4d4d,
+        0 0 20px #ff0000;
+    animation: neonGlow 1.5s ease-in-out infinite alternate, glitch 5s infinite, shimmer 3s infinite linear;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, #ff4d4d 20%, #fff 40%, #fff 60%, #ff4d4d 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: #fff; /* Solid white center for better visibility */
+    font-weight: 900;
+}
+
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
+@keyframes neonGlow {
+    from { filter: drop-shadow(0 0 5px #ff4d4d); }
+    to { filter: drop-shadow(0 0 20px #ff0000); }
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    1% { transform: translate(-2px, 2px); }
+    2% { transform: translate(2px, -2px); }
+    3% { transform: translate(0); }
+    100% { transform: translate(0); }
+}
+
+.tiktok-btn {
+    background: #000;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.tiktok-btn:hover {
+    background: #111;
+    box-shadow: -2px -2px 0px #ff0050, 2px 2px 0px #00f2ea; /* TikTok signature glitch colors on hover */
+}
+
+.instagram-btn {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 4px 15px rgba(220, 39, 67, 0.3);
+}
+
+.tagline {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.tagline-sparkle {
+    color: #ffffff; /* Bright white for core text */
+    font-weight: 900;
+    text-shadow: 
+        1px 1px 3px rgba(0, 0, 0, 0.9), /* Dark shadow for contrast */
+        0 0 8px #ff0000, 
+        0 0 15px rgba(255, 0, 0, 0.5);
+    position: relative;
+    display: inline-block;
+    animation: taglineGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes taglineGlow {
+    from {
+        text-shadow: 0 0 5px rgba(230, 0, 0, 0.3), 0 0 10px rgba(230, 0, 0, 0.2);
+        color: #ff6666;
+    }
+    to {
+        text-shadow: 0 0 10px rgba(230, 0, 0, 0.8), 0 0 20px rgba(255, 0, 0, 0.5);
+        color: #ff0000;
+    }
+}
+
+.links-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.links-section::-webkit-scrollbar {
+    width: 5px;
+}
+
+.links-section::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+.vfcash-btn {
+    background: #e60000;
+    box-shadow: 0 4px 15px rgba(230, 0, 0, 0.3);
+}
+
+.instapay-btn {
+    background: linear-gradient(135deg, #2e3192 0%, #1bffff 100%);
+    box-shadow: 0 4px 15px rgba(46, 49, 146, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    width: 25px;
+    height: 25px;
+    margin-left: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon img {
+    width: 100%;
+    height: auto;
+}
+
+.btn-icon i {
+    font-size: 1.5rem;
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(230, 0, 0, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(230, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(230, 0, 0, 0); }
+}
+
+/* Mobile Responsiveness */
+/* Fire Spark Effect Styles */
+.spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ff5e00;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 0 10px #ff0000, 0 0 20px #ffae00;
+    animation: spark-fly 1s linear forwards;
+}
+
+@keyframes spark-fly {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+}
+
+.highlight:hover {
+    color: #ffae00;
+    text-shadow: 0 0 20px #ff4d00, 0 0 40px #ff0000;
+    filter: drop-shadow(0 0 10px #ff5e00);
+}
+
+/* Responsiveness - Comprehensive Media Queries */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 350px;
+    }
+    .name {
+        font-size: 2.2rem;
+    }
+    .glass-card {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 95%;
+        max-width: 320px;
+    }
+    .name {
+        font-size: 1.8rem;
+    }
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    .image-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+    .tagline {
+        font-size: 0.95rem;
+    }
+}
+
+/* Landscape Mode */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        height: auto;
+        padding: 40px 0;
+    }
+    .container {
+        margin: auto;
+    }
+}
+

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seka Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="backgraund.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    <div class="background-overlay"></div>
+    
+    <main class="container">
+        <div class="glass-card">
+            <div class="profile-section">
+                <div class="image-wrapper">
+                    <img src="icon.png" alt="Profile Icon" id="profile-img">
+                </div>
+                <h1 class="name"><span class="highlight">سيكا</span></h1>
+                <p class="tagline"><span class="tagline-sparkle">انا سيكا عاشق للألعاب وصانع محتوى على تيك توك</span></p>
+            </div>
+
+            <div class="links-section">
+                <a href="https://vf.eg/vfcash?id=mt&qrId=qWW5Of" class="btn vfcash-btn" target="_blank">
+                    <div class="btn-icon">
+                        <img src="vodafone.png" alt="Vodafone">
+                    </div>
+                    <span>فودافون كاش</span>
+                </a>
+
+                <a href="https://ipn.eg/S/marwamo1/instapay/2MgRYu" class="btn instapay-btn" target="_blank">
+                    <div class="btn-icon">
+                        <i class="fas fa-money-bill-transfer"></i>
+                    </div>
+                    <span>انستا باي</span>
+                </a>
+
+                <a href="https://www.instagram.com/y_a_ss_i_n_7/?hl=ar" class="btn instagram-btn" target="_blank">
+                    <div class="btn-icon">
+                        <img src="instagram.png" alt="Instagram">
+                    </div>
+                    <span>إنستجرام</span>
+                </a>
+
+                <a href="https://www.tiktok.com/@1_.black._7" class="btn tiktok-btn" target="_blank">
+                    <div class="btn-icon">
+                        <img src="TikTok.png" alt="TikTok">
+                    </div>
+                    <span>تيك توك</span>
+                </a>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Mouse Cursor Movement (Using mouse.png)
+        const cursor = document.querySelector('.cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Hover effects for links
+        const links = document.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                cursor.style.filter = 'drop-shadow(0 0 10px rgba(255,255,255,0.8))';
+            });
+            link.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursor.style.filter = 'none';
+            });
+        });
+
+        // Continuous emission from elements
+        const sparkleElements = document.querySelectorAll('.highlight, .tagline-sparkle, #profile-img');
+        
+        setInterval(() => {
+            sparkleElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const randomX = rect.left + Math.random() * rect.width;
+                const randomY = rect.top + Math.random() * rect.height;
+                createSpark(randomX, randomY);
+            });
+        }, 150); // Slightly slower to balance performance with more elements
+
+        sparkleElements.forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                for(let i = 0; i < 2; i++) {
+                    createSpark(e.clientX, e.clientY);
+                }
+            });
+        });
+
+        function createSpark(x, y) {
+            const spark = document.createElement('div');
+            spark.classList.add('spark');
+            document.body.appendChild(spark);
+
+            const size = Math.random() * 4 + 1;
+            spark.style.width = size + 'px';
+            spark.style.height = size + 'px';
+
+            const destinationX = (Math.random() - 0.5) * 150;
+            const destinationY = (Math.random() - 0.5) * -150 - 50; // Fly upwards like real sparks
+
+            spark.style.setProperty('--x', destinationX + 'px');
+            spark.style.setProperty('--y', destinationY + 'px');
+            spark.style.left = x + 'px';
+            spark.style.top = y + 'px';
+
+            spark.addEventListener('animationend', () => {
+                spark.remove();
+            });
+        }
+
+        // Smooth entrance animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.glass-card');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                card.style.transition = 'all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
