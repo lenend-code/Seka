@@ -127,7 +127,7 @@ body {
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
-    -webkit-text-fill-color: #fff; /* Solid white center for better visibility */
+    -webkit-text-fill-color: #fff; /* Reverted to white for better clarity */
     font-weight: 900;
 }
 
@@ -164,6 +164,17 @@ body {
 .instagram-btn {
     background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
     box-shadow: 0 4px 15px rgba(220, 39, 67, 0.3);
+}
+
+.tikalert-btn {
+    background: #ffffff;
+    color: #000000 !important; /* Ensure text is readable on white */
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+.tikalert-btn:hover {
+    background: #f0f0f0;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
 }
 
 .tagline {
